@@ -70,19 +70,21 @@ let defaultBrowser = "/var/lib/flatpak/exports/bin/net.waterfox.waterfox"; in
   time.timeZone = "Europe/Warsaw";
 
   # Select internationalisation properties.
-  i18n = let l = "es_ES.UTF-8"; in
+  i18n = let l = "he_IL.UTF-8"; in
     {
       defaultLocale = l;
+      extraLocales = [ "es_ES.UTF-8/UTF-8" ];
       extraLocaleSettings = {
-        LC_ADDRESS = l;
-        LC_IDENTIFICATION = l;
-        LC_MEASUREMENT = l;
-        LC_MONETARY = l;
-        LC_NAME = l;
-        LC_NUMERIC = l;
-        LC_PAPER = l;
-        LC_TELEPHONE = l;
-        LC_TIME = l;
+        # LC_ALL = l;
+        # LC_ADDRESS = l;
+        # LC_IDENTIFICATION = l;
+        # LC_MEASUREMENT = l;
+        # LC_MONETARY = l;
+        # LC_NAME = l;
+        # LC_NUMERIC = l;
+        # LC_PAPER = l;
+        # LC_TELEPHONE = l;
+        # LC_TIME = l;
       };
 
       inputMethod = {
@@ -110,7 +112,7 @@ let defaultBrowser = "/var/lib/flatpak/exports/bin/net.waterfox.waterfox"; in
     # XDG_CURRENT_DESKTOP = "sway";
     LIBVIRT_DEFAULT_URI = [ "qemu:///system" ];
     GLFW_IM_MODULE = "fcitx";
-    # GTK_IM_MODULE = "fcitx";
+    GTK_IM_MODULE = "fcitx";
     INPUT_METHOD = "fcitx";
     XMODIFIERS = "@im=fcitx";
     IMSETTINGS_MODULE = "fcitx";
@@ -152,6 +154,7 @@ let defaultBrowser = "/var/lib/flatpak/exports/bin/net.waterfox.waterfox"; in
     fira-code-symbols
     font-awesome
     nerd-fonts.symbols-only
+    rubik
   ];
 
   users.users.mavia = {
